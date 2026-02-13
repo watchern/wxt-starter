@@ -1,7 +1,7 @@
 import '~/assets/tailwind.css'
 import { createApp } from 'vue'
 import App from './App.vue'
-import i18n from '~/utils/i18n'
+import i18n from '@/composables/i18n'
 export default defineContentScript({
   matches: ['<all_urls>'],
   cssInjectionMode: 'ui',

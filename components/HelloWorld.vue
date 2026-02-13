@@ -10,7 +10,8 @@ const count = ref(0)
 </script>
 
 <template>
-  <h1>{{ msg }} {{ $t('extensionName') }}</h1>
+  <h1>{{ msg }}</h1>
+  <h2>{{ $t('extensionName') }}</h2>
 
   <div class="card w-[264px]">
     <button type="button" @click="count++">count is {{ count }}</button>

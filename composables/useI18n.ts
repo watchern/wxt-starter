@@ -1,4 +1,4 @@
-import { type I18nLocales, type I18nSchema } from '~/utils/i18n'
+import { type I18nLocales, type I18nSchema } from './i18n'
 import { useI18n } from 'vue-i18n'
 
 export default function () {

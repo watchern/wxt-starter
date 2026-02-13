@@ -20,7 +20,7 @@ export default defineConfig({
     plugins: [
       vue(),
       vueI18n({
-        include: 'lang/*.json'
+        include: 'assets/lang/*.json'
       })
     ]
   })

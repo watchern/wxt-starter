@@ -1,10 +1,10 @@
-import en from '../lang/en.json'
-import zh from '../lang/zh-hans.json'
+import en from '../assets/lang/en.json'
+import zh from '../assets/lang/zh-hans.json'
 import { localePrompt } from './prompts'
 import { promises as fs } from 'node:fs'
 import { chatGPT } from './openAI'
 import stringify from 'json-stringify-pretty-compact'
-import locales from '../locales'
+import locales from '../assets/locales'
 
 const getDiffKeys = (obj1: any, obj2: any) => {
   return Object.keys(obj2).reduce((diff: any, key) => {
@@ -16,7 +16,7 @@ const getDiffKeys = (obj1: any, obj2: any) => {
   }, {})
 }
 async function main (lang: string) {
-  const file = `./lang/${lang}.json`
+  const file = `./assets/lang/${lang}.json`
   let exists: Record<string, any> = {}
   try {
     const existsStr = await fs.readFile(file, { encoding: 'utf-8' })
@@ -38,11 +38,11 @@ async function main (lang: string) {
     exists[key] = data[key]
   }
 
-  await fs.writeFile(`./lang/${lang}.json`, stringify(exists))
+  await fs.writeFile(`./assets/lang/${lang}.json`, stringify(exists))
 }
 
 // const badResult = ['da', 'fi', 'he', 'hu', 'id', 'it', 'th', 'tr'].map(lang => ({ code: lang }))
-async function go () {
+async function go() {
   for (const l of locales) {
     if (l.code !== 'en' && l.code !== 'zh-hans') {
       await main(l.code)

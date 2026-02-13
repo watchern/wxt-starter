@@ -1,4 +1,4 @@
-# WXT + Vue 3
+# WXT + Vue 3+ TS + I18N + tailwind + commitizen
 
 This template should help get you started developing with Vue 3 in WXT.
 

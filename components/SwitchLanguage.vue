@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import locales from '~/locales'
+import locales from '@/assets/locales'
 import DropDown from './DropDown.vue'
 
 const { locale } = useI18n()

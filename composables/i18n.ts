@@ -1,8 +1,8 @@
 import { createI18n } from 'vue-i18n'
 // Use your default locale when importing the schema
-import type schema from '~/lang/en.json'
+import type schema from '@/assets/lang/en.json'
 import messages from '@intlify/unplugin-vue-i18n/messages'
-import locales from '@/locales'
+import locales from '@/assets/locales'
 
 const localeCodes = locales.map(l => l.code)
 
@@ -23,6 +23,7 @@ const i18n = createI18n<[I18nSchema], I18nLocales>({
 })
 async function initUserSelectedLocale () {
   const userSelected = await storage.getItem('sync:lang')
+  console.log('Initial locale:', userSelected);
   if (userSelected) {
     // @ts-expect-error wtf
     i18n.global.locale.value = userSelected
