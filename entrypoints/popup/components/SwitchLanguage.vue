@@ -32,7 +32,7 @@ async function switchLanguage (code: string, close: () => void) {
       />
     </template>
     <template #content="{ close }">
-      <div class="card w-[264px] p-2 rounded-2xl flex flex-wrap">
+      <div class="card max-w-[264px] p-2 rounded-2xl flex flex-wrap max-h-[200px] overflow-x-auto">
         <div
           v-for="l in locales"
           :key="l.code"

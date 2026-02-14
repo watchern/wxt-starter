@@ -32,6 +32,7 @@ export async function initUserSelectedLocale() {
 }
 
 export const $t = (messageName: string, substitutions: null | string | [] = null) => {
+  // @ts-expect-error wtf
   return browser.i18n.getMessage(messageName, substitutions) || i18n.global.t(messageName, substitutions)
 }
 // 设置
