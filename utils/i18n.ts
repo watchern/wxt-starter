@@ -21,7 +21,8 @@ const i18n = createI18n<[I18nSchema], I18nLocales>({
   fallbackLocale: 'en',
   messages: messages as any
 })
-async function initUserSelectedLocale () {
+
+export async function initUserSelectedLocale() {
   const userSelected = await storage.getItem('sync:lang')
   console.log('Initial locale:', userSelected);
   if (userSelected) {
@@ -29,11 +30,17 @@ async function initUserSelectedLocale () {
     i18n.global.locale.value = userSelected
   }
 }
+
+export const $t = (messageName: string, substitutions: null | string | [] = null) => {
+  return browser.i18n.getMessage(messageName, substitutions) || i18n.global.t(messageName, substitutions)
+}
+// 设置
 initUserSelectedLocale()
 export default i18n
 
 // copy from https://github.com/nuxt-modules/i18n/blob/c9bdcd7773772bff4356111ca50d4c45730bac2e/src/runtime/routing/utils.ts#L179
 type TargetLocale = Required<Pick<typeof locales[0], 'code' | 'iso'>>
+
 interface BrowserLocale {
   /**
    * The locale code, such as BCP 47 (e.g `en-US`), or `ja`
@@ -47,7 +54,8 @@ interface BrowserLocale {
    */
   score: number
 }
-function matchBrowserLocale (locales: TargetLocale[], browserLocales: string[]): BrowserLocale[] {
+
+function matchBrowserLocale(locales: TargetLocale[], browserLocales: string[]): BrowserLocale[] {
   const matchedLocales = [] as BrowserLocale[]
 
   // first pass: match exact locale.

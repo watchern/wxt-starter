@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import HelloWorld from '~/components/HelloWorld.vue'
-import SwitchLanguage from '~/components/SwitchLanguage.vue'
+import HelloWorld from '@/entrypoints/popup/components/HelloWorld.vue'
+import SwitchLanguage from '@/entrypoints/popup/components/SwitchLanguage.vue'
 </script>
 
 <template>

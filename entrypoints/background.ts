@@ -1,12 +1,15 @@
+import { $t, initUserSelectedLocale } from "@/utils/i18n";
+
 export default defineBackground(() => {
-  console.log('Hello background!', { id: browser.runtime.id })
+  console.log('Hello background!', browser.runtime.id, { id: browser.runtime.id })
   setInterval(async () => {
+    await initUserSelectedLocale()
     const oldValue = await storage.getItem<number>('session:count');
     const newValue = (oldValue ?? 0) + 1;
     await storage.setItem('session:count', newValue);
   }, 1000);
 
-  console.log(browser.i18n.getUILanguage()) //  ÓÃÓÚ»ñÈ¡ÓÃ»§µÄÓïÑÔÉèÖÃ¡£
-  console.log(browser.i18n.getMessage('appName'));
-  console.log(i18n.global.t('extensionName'));
+  console.log(browser.i18n.getUILanguage()) //  ç”¨äºè·å–ç”¨æˆ·çš„è¯­è¨€è®¾ç½®ã€‚
+  console.log($t('appName'));
+  console.log($t('extensionName'));
 })
