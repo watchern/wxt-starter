@@ -1,4 +1,4 @@
-<script lang="ts" setup>
+<script setup>
 import HelloWorld from '@/entrypoints/popup/components/HelloWorld.vue'
 import SwitchLanguage from '@/entrypoints/popup/components/SwitchLanguage.vue'
 </script>

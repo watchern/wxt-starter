@@ -1,4 +1,4 @@
-# WXT + Vue 3+ TS + I18N + tailwind + commitizen
+# WXT + Vue 3+ JS + I18N + tailwind + commitizen
 
 This template should help get you started developing with Vue 3 in WXT.
 
@@ -20,7 +20,11 @@ Replace all:
 ```bash
 # install
 pnpm install
+yarn install
 
 # development
 pnpm run dev
+yarn dev
+yarn dev:edge
+...
 ```

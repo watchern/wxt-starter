@@ -19,11 +19,6 @@ export default defineConfig({
     description: '__MSG_extDescription__',
     default_locale: 'zh'
   },
-  alias: {
-    '#utils': path.resolve(__dirname, 'utils/'),
-    '#popup': path.resolve(__dirname, 'entrypoints/popup/'),
-    '#content': path.resolve(__dirname, 'entrypoints/content/'),
-  },
   vite: () => ({
     plugins: [
       vue(),

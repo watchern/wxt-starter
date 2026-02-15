@@ -1,13 +1,14 @@
-<script setup lang="ts">
+<script setup>
 import locales from '@/assets/locales'
 import DropDown from './DropDown.vue'
+import { useI18n } from "vue-i18n";
 
 const { locale } = useI18n()
 const currentLocale = computed(() => {
-  return locales.find((i: any) => i.code === locale.value)
+  return locales.find((i) => i.code === locale.value)
 })
 const rtl = computed(() => ['ar', 'he'].includes(locale.value))
-async function switchLanguage (code: string, close: () => void) {
+async function switchLanguage (code, close) {
   locale.value = code
   await storage.setItem('sync:lang', code)
   close()

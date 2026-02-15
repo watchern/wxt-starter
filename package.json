@@ -14,9 +14,7 @@
     "zip": "wxt zip",
     "commit": "git add . && git cz && git push",
     "zip:firefox": "wxt zip -b firefox",
-    "compile": "vue-tsc --noEmit",
-    "postinstall": "wxt prepare",
-    "generateLocale": "tsx ./scripts/generateLocale.ts"
+    "postinstall": "wxt prepare"
   },
   "dependencies": {
     "@floating-ui/dom": "^1.6.1",
@@ -31,19 +29,10 @@
     "@intlify/unplugin-vue-i18n": "^2.0.0",
     "@vitejs/plugin-vue": "^5.0.1",
     "autoprefixer": "^10.4.17",
-    "dotenv": "^16.3.1",
-    "eventsource-parser": "^1.1.1",
-    "json-stringify-pretty-compact": "^4.0.0",
     "postcss": "^8.4.33",
     "prettier": "^3.2.2",
     "tailwindcss": "^3.4.1",
-    "tsx": "^4.7.0",
-    "typescript": "^5.3.3",
-    "undici": "^6.3.0",
-    "vue-eslint-parser": "^9.4.0",
-    "vue-tsc": "^1.8.27",
-    "wxt": "^0.14.6",
-    "zx": "^8.8.5"
+    "wxt": "^0.14.6"
   },
   "config": {
     "commitizen": {

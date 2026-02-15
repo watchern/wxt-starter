@@ -11,7 +11,7 @@ node_modules
 .output
 stats.html
 .wxt
-web-ext.config.ts
+web-ext.config*
 
 # Editor directories and files
 .vscode/*

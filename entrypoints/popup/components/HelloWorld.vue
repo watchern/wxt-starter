@@ -1,5 +1,5 @@
-<script lang="ts" setup>
-import { $t } from "#utils/i18n";
+<script setup>
+import { $t } from "@/utils/i18n";
 
 defineProps({
   msg: {

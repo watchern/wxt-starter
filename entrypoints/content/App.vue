@@ -1,9 +1,9 @@
-<script setup lang="ts">
+<script setup>
 import { computePosition, offset, flip, shift } from '@floating-ui/dom'
 import { useResizeObserver } from '@vueuse/core'
 
-let button: HTMLElement
-let tooltip: HTMLElement
+let button
+let tooltip
 const position = ref({})
 function update () {
   computePosition(button, tooltip, {
@@ -17,23 +17,27 @@ function update () {
   })
 }
 
-function showTooltip () {
-  tooltip.style.display = 'block'
+function tooltipDisplay() {
+  console.log(tooltip)
+  console.log(tooltip.style)
+  console.log(tooltip.style.display)
+  if (tooltip.style.display === 'block') {
+    tooltip.style.display = 'none'
+  } else {
+    tooltip.style.display = 'block'
+  }
   update()
 }
 
-function hideTooltip () {
-  tooltip.style.display = 'none'
-}
 onMounted(async () => {
   await nextTick()
-  button = document.querySelector('#SIvCob')!
-  tooltip = document.querySelector('wxt-starter')!.shadowRoot!.querySelector('#extension-popover')!
-  button.addEventListener('click', showTooltip)
+  button = document.querySelector('#SIvCob')
+  tooltip = document.querySelector('wxt-starter')?.shadowRoot?.querySelector('#extension-popover')
+  button?.addEventListener('click', tooltipDisplay)
+  console.log('inject-mounted')
 })
 onUnmounted(() => {
-  hideTooltip()
-  button.removeEventListener('click', showTooltip)
+  button.removeEventListener('click', tooltipDisplay)
 })
 useResizeObserver(document.documentElement, update)
 </script>

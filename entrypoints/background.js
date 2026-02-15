@@ -1,10 +1,8 @@
-import { $t, initUserSelectedLocale } from "@/utils/i18n";
-
 export default defineBackground(() => {
   console.log('Hello background!', browser.runtime.id, { id: browser.runtime.id })
   setInterval(async () => {
     await initUserSelectedLocale()
-    const oldValue = await storage.getItem<number>('session:count');
+    const oldValue = await storage.getItem('session:count');
     const newValue = (oldValue ?? 0) + 1;
     console.log(newValue, browser.i18n.getUILanguage(), $t('extDescription'), $t('extensionName'))
     await storage.setItem('session:count', newValue);

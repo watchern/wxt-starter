@@ -1,13 +1,6 @@
 import { createI18n } from 'vue-i18n'
-// Use your default locale when importing the schema
-import type schema from '@/assets/lang/en.json'
 import messages from '@intlify/unplugin-vue-i18n/messages'
-import locales from '@/assets/locales'
-
-const localeCodes = locales.map(l => l.code)
-
-export type I18nSchema = typeof schema
-export type I18nLocales = typeof localeCodes[number]
+import locales from "../assets/locales.js";
 
 const browserLanguage = browser.i18n.getUILanguage()
 const matchLocale = matchBrowserLocale(locales, [browserLanguage])
@@ -15,11 +8,11 @@ let browserLocale = 'en'
 if (matchLocale.length) {
   browserLocale = matchLocale.sort((a, b) => b.score - a.score)[0].code
 }
-const i18n = createI18n<[I18nSchema], I18nLocales>({
+const i18n = createI18n({
   legacy: false,
   locale: browserLocale,
   fallbackLocale: 'en',
-  messages: messages as any
+  messages: messages
 })
 
 export async function initUserSelectedLocale() {
@@ -31,7 +24,10 @@ export async function initUserSelectedLocale() {
   }
 }
 
-export const $t = (messageName: string, substitutions: null | string | [] = null) => {
+export const $t = (messageName, substitutions = null) => {
+  console.log(browser.i18n.getUILanguage(), browser.i18n.getMessage(messageName, substitutions))
+  console.log(i18n.global.locale.value, i18n.global.t(messageName, substitutions))
+  // browser.i18n 和 i18n.global底层默认都是en，也就是某语言未定义的国际化会以英文展示，当英文也未定义时展示参数名称
   // @ts-expect-error wtf
   return browser.i18n.getMessage(messageName, substitutions) || i18n.global.t(messageName, substitutions)
 }
@@ -39,25 +35,8 @@ export const $t = (messageName: string, substitutions: null | string | [] = null
 initUserSelectedLocale()
 export default i18n
 
-// copy from https://github.com/nuxt-modules/i18n/blob/c9bdcd7773772bff4356111ca50d4c45730bac2e/src/runtime/routing/utils.ts#L179
-type TargetLocale = Required<Pick<typeof locales[0], 'code' | 'iso'>>
-
-interface BrowserLocale {
-  /**
-   * The locale code, such as BCP 47 (e.g `en-US`), or `ja`
-   */
-  code: string
-  /**
-   * The score number
-   *
-   * @remarks
-   * The score number that is used by `sorter` of {@link FindBrowserLocaleOptions}
-   */
-  score: number
-}
-
-function matchBrowserLocale(locales: TargetLocale[], browserLocales: string[]): BrowserLocale[] {
-  const matchedLocales = [] as BrowserLocale[]
+function matchBrowserLocale(locales, browserLocales) {
+  const matchedLocales = []
 
   // first pass: match exact locale.
   for (const [index, browserCode] of browserLocales.entries()) {
